@@ -1,40 +1,97 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
-import scrimbaLogo from './assets/scrimba.jpg'
-import MyButton from './component/MyButton'
+import { useState } from "react";
+import reactLogo from "./assets/react.svg";
+import viteLogo from "./assets/vite.svg";
+import heroImg from "./assets/hero.png";
+import "./App.css";
+import scrimbaLogo from "./assets/scrimba.jpg";
+import MyButton from "./component/MyButton";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import CardMedia from "@mui/material/CardMedia";
+import Grid from "@mui/material/Grid";
+import Link from "@mui/material/Link";
+
+<Card>
+  <CardContent>
+    <Link
+      href="https://www.playstation.com"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Aller sur PlayStation
+    </Link>
+  </CardContent>
+</Card>;
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(0);
 
   return (
     <>
+      <Card
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          flexGrow: 5,
+          justifyContent: "space-between",
+          backgroundColor: "#f5fbfd",
+          paddingBottom: "1rem !important",
+        }}
+      />
+
+      <CardMedia
+        component="img"
+        sx={{
+          width: "100%",
+          aspectRatio: "4/3",
+          objectFit: "cover",
+        }}
+      />
+
+      <button>
+        voici mes projets
+        <button
+          style={{
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            border: "solid red",
+          }}
+        ></button>
+      </button>
       <header />
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>commencer</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <MyButton />
-        
-         <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-        
-      </section>
-      
+
+      <Card>
+        <section id="center">
+          <div className="hero">
+            <img
+              src={heroImg}
+              className="base"
+              width="170"
+              height="179"
+              alt=""
+            />
+            <img src={reactLogo} className="framework" alt="React logo" />
+            <img src={viteLogo} className="vite" alt="Vite logo" />
+          </div>
+          <div>
+            <h1>commencer</h1>
+            <p>
+              Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            </p>
+          </div>
+
+          <MyButton />
+
+          <button
+            type="button"
+            className="counter"
+            onClick={() => setCount((count) => count + 1)}
+          >
+            Count is {count}
+          </button>
+        </section>
+      </Card>
 
       <div className="ticks"></div>
 
@@ -45,6 +102,12 @@ function App() {
           </svg>
           <h2>Documentation</h2>
           <p>Your questions, answered</p>
+          <Card
+            sx={{ cursor: "pointer" }}
+            onClick={() => window.open("https://www.playstation.com", "_blank")}
+          >
+            <CardContent>Aller sur PlayStation</CardContent>
+          </Card>
           <ul>
             <li>
               <a href="https://vite.dev/" target="_blank">
@@ -56,13 +119,13 @@ function App() {
               <a href="https://react.dev/" target="_blank">
                 <img className="button-icon" src={reactLogo} alt="" />
                 Learn more
-                 </a>
+              </a>
             </li>
-                  <a href="https://scrimba.com" target="_blank">
-          <img src={scrimbaLogo} className="logo react" alt="Scrimba" />
-          scrimba
-        </a>
-        </ul>
+            <a href="https://scrimba.com" target="_blank">
+              <img src={scrimbaLogo} className="logo react" alt="Scrimba" />
+              scrimba
+            </a>
+          </ul>
         </div>
         <div id="social">
           <svg className="icon" role="presentation" aria-hidden="true">
@@ -126,7 +189,7 @@ function App() {
       <div className="ticks"></div>
       <section id="spacer"></section>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
