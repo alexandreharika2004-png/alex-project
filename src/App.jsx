@@ -1,195 +1,68 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
-import heroImg from "./assets/hero.png";
 import "./App.css";
-import scrimbaLogo from "./assets/scrimba.jpg";
 import MyButton from "./component/MyButton";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import Grid from "@mui/material/Grid";
 import Link from "@mui/material/Link";
+import Typography from "@mui/material/Typography";
+import CardHeader from "@mui/material/CardHeader";
+import Avatar from "@mui/material/Avatar";
+import IconButton from "@mui/material/IconButton";
+import { red } from "@mui/material/colors";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import ShareIcon from "@mui/icons-material/Share";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
+import Collapse from "@mui/material/Collapse";
+import { styled } from "@mui/material/styles";
+import CardActions from "@mui/material/CardActions";
+import { useState } from "react";
+import Box from "@mui/material/Box";
+import Rating from "@mui/material/Rating";
+import CharacterCard from "./component/CharacterCard";
 
-<Card>
-  <CardContent>
-    <Link
-      href="https://www.playstation.com"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Aller sur PlayStation
-    </Link>
-  </CardContent>
-</Card>;
+const characters = [
+  {
+    id: 1,
+    name: "Kratos",
+    subtitle: "Son of Sparta",
+    image: "/SRC/assets/kratos.png",
+    description: "Ancien général spartiate devenu Dieu de la Guerre...",
+    rating: 5,
+  },
+  {
+    id: 2,
+    name: "Atreus",
+    subtitle: "Loki",
+    image: "/SRC/assets/atreus.png",
+    description: "Fils de Kratos, en quête de son identité...",
+    rating: 4,
+  },
+];
 
-function App() {
-  const [count, setCount] = useState(0);
-
+export default function App() {
   return (
-    <>
-      <Card
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          flexGrow: 5,
-          justifyContent: "space-between",
-          backgroundColor: "#f5fbfd",
-          paddingBottom: "1rem !important",
-        }}
-      />
-
-      <CardMedia
-        component="img"
-        sx={{
-          width: "100%",
-          aspectRatio: "4/3",
-          objectFit: "cover",
-        }}
-      />
-
-      <button>
-        voici mes projets
-        <button
-          style={{
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-            border: "solid red",
-          }}
-        ></button>
-      </button>
-      <header />
-
-      <Card>
-        <section id="center">
-          <div className="hero">
-            <img
-              src={heroImg}
-              className="base"
-              width="170"
-              height="179"
-              alt=""
-            />
-            <img src={reactLogo} className="framework" alt="React logo" />
-            <img src={viteLogo} className="vite" alt="Vite logo" />
-          </div>
-          <div>
-            <h1>commencer</h1>
-            <p>
-              Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-            </p>
-          </div>
-
-          <MyButton />
-
-          <button
-            type="button"
-            className="counter"
-            onClick={() => setCount((count) => count + 1)}
-          >
-            Count is {count}
-          </button>
-        </section>
-      </Card>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <Card
-            sx={{ cursor: "pointer" }}
-            onClick={() => window.open("https://www.playstation.com", "_blank")}
-          >
-            <CardContent>Aller sur PlayStation</CardContent>
-          </Card>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-            <a href="https://scrimba.com" target="_blank">
-              <img src={scrimbaLogo} className="logo react" alt="Scrimba" />
-              scrimba
-            </a>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <Box
+      sx={{
+        display: "flex",
+        flexWrap: "wrap",
+        gap: 3,
+        justifyContent: "center",
+        padding: 4,
+        minHeight: "100vh",
+      }}
+    >
+      {characters.map((char) => (
+        <CharacterCard
+          key={char.id}
+          name={char.name}
+          subtitle={char.subtitle}
+          image={char.image}
+          description={char.description}
+          rating={char.rating}
+        />
+      ))}
+    </Box>
   );
 }
-
-export default App;
