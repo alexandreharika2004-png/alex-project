@@ -39,30 +39,75 @@ const characters = [
     description: "Fils de Kratos, en quête de son identité...",
     rating: 4,
   },
+  {
+    id: 3,
+    name: "Leon S. Kennedy",
+    subtitle: "Agent of S.T.A.R.S",
+    image: "/SRC/assets/leon.png",
+    description:
+      "Agent de l'organisation S.T.A.R.S, spécialisé dans les situations d'urgence...",
+    rating: 5,
+  },
+  {
+    id: 4,
+    name: "Kratos",
+    subtitle: "Son of Sparta",
+    image: "/SRC/assets/kratos.png",
+    description: "Ancien général spartiate devenu Dieu de la Guerre...",
+    rating: 5,
+  },
+  {
+    id: 5,
+    name: "Kratos",
+    subtitle: "Son of Sparta",
+    image: "/SRC/assets/kratos.png",
+    description: "Ancien général spartiate devenu Dieu de la Guerre...",
+    rating: 5,
+  },
+  {
+    id: 6,
+    name: "Kratos",
+    subtitle: "Son of Sparta",
+    image: "/SRC/assets/kratos.png",
+    description: "Ancien général spartiate devenu Dieu de la Guerre...",
+    rating: 5,
+  },
 ];
 
 export default function App() {
   return (
     <Box
       sx={{
+        flexDirection: "horizontal",
         display: "flex",
         flexWrap: "wrap",
-        gap: 3,
+        gap: 2,
         justifyContent: "center",
-        padding: 4,
         minHeight: "100vh",
       }}
     >
-      {characters.map((char) => (
-        <CharacterCard
-          key={char.id}
-          name={char.name}
-          subtitle={char.subtitle}
-          image={char.image}
-          description={char.description}
-          rating={char.rating}
-        />
-      ))}
+      <Grid
+        container
+        spacing={3}
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            lg: "repeat(5, 1fr)",
+            gap: 40,
+          },
+        }}
+      >
+        {characters.map((char) => (
+          <CharacterCard
+            key={char.id}
+            name={char.name}
+            subtitle={char.subtitle}
+            image={char.image}
+            description={char.description}
+            rating={char.rating}
+          />
+        ))}
+      </Grid>
     </Box>
   );
 }
