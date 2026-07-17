@@ -1,36 +1,40 @@
+import { useState } from "react";
+import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
-import CardHeader from "@mui/material/CardHeader";
 import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
 import Rating from "@mui/material/Rating";
-import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import Collapse from "@mui/material/Collapse";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import ShareIcon from "@mui/icons-material/Share";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { useState } from "react";
 import { styled } from "@mui/material/styles";
+import { Tooltip } from "@mui/material";
+
+const GOLD = "#E8B923";
+const CATEGORIE_COLORS = {
+  Dieu: "#FFD700",
+  "Demi-dieu": "#9B59FF",
+  Humain: "#4183c0",
+  Monstre: "#FF3B30",
+  Mage: "#00BFFF",
+};
 
 const ExpandMore = styled((props) => {
   const { expand, ...other } = props;
   return <IconButton {...other} />;
 })(({ theme }) => ({
   marginLeft: "auto",
+  color: GOLD,
   transition: theme.transitions.create("transform", {
     duration: theme.transitions.duration.shortest,
   }),
   variants: [
-    {
-      props: ({ expand }) => !expand,
-      style: { transform: "rotate(0deg)" },
-    },
-    {
-      props: ({ expand }) => !!expand,
-      style: { transform: "rotate(180deg)" },
-    },
+    { props: ({ expand }) => !expand, style: { transform: "rotate(0deg)" } },
+    { props: ({ expand }) => !!expand, style: { transform: "rotate(180deg)" } },
   ],
 }));
 
@@ -40,111 +44,209 @@ export default function CharacterCard({
   image,
   description,
   rating,
+  age = "Inconnu",
+  categorie,
 }) {
   const [expanded, setExpanded] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [hovering, setHovering] = useState(false);
 
-  const handleExpandClick = () => {
-    setExpanded(!expanded);
+  const handleExpandClick = () => setExpanded((prev) => !prev);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (py - 0.5) * -12,
+      ry: (px - 0.5) * 12,
+    });
+  };
+
+  const handleMouseEnter = () => setHovering(true);
+  const handleMouseLeave = () => {
+    setHovering(false);
+    setTilt({ rx: 0, ry: 0 });
   };
 
   return (
-    <Card
+    <Box
+      onMouseMove={handleMouseMove}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       sx={{
-        backgroundColor: "black",
-        width: 350,
-        objectFit: "contain",
-
-        "&:hover": {
-          transform: "scale(1.05)",
-          transition: "0.3s",
+        width: "100%",
+        maxWidth: 220,
+        borderRadius: "16px",
+        padding: "3px",
+        background:
+          "linear-gradient(135deg, #F6D776 0%, #8A6A10 45%, #F6D776 100%)",
+        boxShadow: hovering
+          ? "0 14px 28px rgba(232,185,35,0.4)"
+          : "0 4px 14px rgba(0,0,0,0.55)",
+        transform: `perspective(800px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) ${
+          hovering ? "scale(1.03)" : "scale(1)"
+        }`,
+        transition: "transform 0.15s ease-out, box-shadow 0.25s ease",
+        transformStyle: "preserve-3d",
+        "&:hover .holo-shine": {
+          transform: "translateX(130%)",
         },
       }}
     >
-      <CardHeader
+      <Card
         sx={{
-          color: "white",
-          "& .MuiCardHeader-subheader": {
-            color: "white",
-          },
+          borderRadius: "13px",
+          backgroundColor: "#111111",
+          overflow: "hidden",
         }}
-        title={name}
-        subheader={subtitle}
-      />
-      <Box>
-        <CardMedia
-          sx={{ objectFit: "cover", boxShadow: 9 }}
-          component="img"
-          height="300"
-          image={image}
-        />
-        <Rating
-          position="absolute"
-          value={rating}
-          readOnly
-          sx={{
-            color: "yellow",
-            top: -40,
-            right: 90,
-            bordercolor: "black",
-            stroke: "black",
-            strokeWidth: 2,
-            strokeboxshadow: 5,
-            filter: "drop-shadow(0px 2px 2px rgba(0,0,0,0.6))",
-          }}
-        />
-      </Box>
-      <CardContent>
-        <Typography variant="body2" sx={{ color: "white" }}>
-          {description}
-        </Typography>
-      </CardContent>
-      <CardActions disableSpacing>
-        <IconButton aria-label="add to favorites">
-          <FavoriteIcon />
-        </IconButton>
-        <IconButton aria-label="share">
-          <ShareIcon />
-        </IconButton>
-        <ExpandMore
-          expand={expanded}
-          onClick={handleExpandClick}
-          aria-expanded={expanded}
-          aria-label="show more"
-        >
-          <ExpandMoreIcon />
-        </ExpandMore>
-      </CardActions>
-      <Collapse in={expanded} timeout="auto" unmountOnExit>
-        <CardContent>
-          <Typography sx={{ marginBottom: 2 }}>Method:</Typography>
-          <Typography sx={{ marginBottom: 2 }}>
-            Heat 1/2 cup of the broth in a pot until simmering, add saffron and
-            set aside for 10 minutes.
+      >
+        {/* Illustration plein cadre avec badge type + nameplate incrusté en bas */}
+        <Box sx={{ position: "relative" }}>
+          <CardMedia
+            component="img"
+            image={image}
+            alt={name}
+            sx={{ height: 260, objectFit: "cover", display: "block" }}
+          />
+
+          {/* Badge type/subtitle en haut à gauche, sur l'image */}
+          <Typography
+            sx={{
+              position: "absolute",
+              top: 8,
+              left: 8,
+              color: "#111",
+              backgroundColor: CATEGORIE_COLORS[categorie] || GOLD,
+              fontSize: "0.58rem",
+              fontWeight: 700,
+              letterSpacing: "0.6px",
+              textTransform: "uppercase",
+              borderRadius: "999px",
+              px: 0.9,
+              py: 0.2,
+              maxWidth: "70%",
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              boxShadow: "0 2px 6px rgba(0,0,0,0.5)",
+            }}
+          >
+            {subtitle}
           </Typography>
-          <Typography sx={{ marginBottom: 2 }}>
-            Heat oil in a (14- to 16-inch) paella pan or a large, deep skillet
-            over medium-high heat. Add chicken, shrimp and chorizo, and cook,
-            stirring occasionally until lightly browned, 6 to 8 minutes.
-            Transfer shrimp to a large plate and set aside, leaving chicken and
-            chorizo in the pan. Add pimentón, bay leaves, garlic, tomatoes,
-            onion, salt and pepper, and cook, stirring often until thickened and
-            fragrant, about 10 minutes. Add saffron broth and remaining 4 1/2
-            cups chicken broth; bring to a boil.
-          </Typography>
-          <Typography sx={{ marginBottom: 2 }}>
-            Add rice and stir very gently to distribute. Top with artichokes and
-            peppers, and cook without stirring, until most of the liquid is
-            absorbed, 15 to 18 minutes. Reduce heat to medium-low, add reserved
-            shrimp and mussels, tucking them down into the rice, and cook again
-            without stirring, until mussels have opened and rice is just tender,
-            5 to 7 minutes more. (Discard any mussels that don&apos;t open.)
-          </Typography>
-          <Typography>
-            Set aside off of the heat to let rest for 10 minutes, and then
-            serve.
+
+          {/* Dégradé de lisibilité en bas de l'image */}
+          <Box
+            sx={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: "55%",
+              background:
+                "linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 45%, transparent 100%)",
+              pointerEvents: "none",
+            }}
+          />
+
+          {/* Nameplate : nom + étoiles, incrusté sur l'image */}
+          <Box
+            sx={{
+              position: "absolute",
+              left: 0,
+              bottom: 0,
+              px: 1.25,
+              pb: 1,
+            }}
+          >
+            <Typography
+              sx={{
+                color: "#fff",
+                fontWeight: 700,
+                fontSize: "1rem",
+                lineHeight: 1.15,
+                letterSpacing: "0.2px",
+                textShadow: "0 2px 4px rgba(0,0,0,0.8)",
+                display: "-webkit-box",
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: "vertical",
+                overflow: "hidden",
+              }}
+            >
+              {name}
+            </Typography>
+            <Rating
+              value={rating}
+              readOnly
+              size="small"
+              sx={{
+                stroke: "black",
+                mt: 0.4,
+                color: GOLD,
+              }}
+            />
+          </Box>
+
+          <Box
+            className="holo-shine"
+            sx={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.35) 50%, transparent 60%)",
+              transform: "translateX(-130%)",
+              transition: "transform 0.7s ease",
+              pointerEvents: "none",
+            }}
+          />
+        </Box>
+
+        {/* Texte "flavor" sous l'image */}
+        <CardContent sx={{ pt: 1, pb: "8px !important" }}>
+          <Typography
+            sx={{
+              color: "rgba(255,255,255,0.85)",
+              fontStyle: "italic",
+              fontSize: "0.78rem",
+              lineHeight: 1.4,
+              display: "-webkit-box",
+              WebkitLineClamp: 3,
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
+            }}
+          >
+            {description}
           </Typography>
         </CardContent>
-      </Collapse>
-    </Card>
+        <CardActions disableSpacing sx={{ px: 1, pt: 0, pb: 0.75 }}>
+          <Typography
+            sx={{
+              color: GOLD,
+              fontSize: "0.7rem",
+              fontWeight: 700,
+              letterSpacing: "0.5px",
+              mb: 0.5,
+            }}
+          >
+            Âge {age}
+          </Typography>
+          <Typography
+            sx={{
+              position: "absolute",
+              bottom: 10,
+              right: 25,
+              color: GOLD,
+
+              fontSize: "0.7rem",
+              fontWeight: 700,
+              letterSpacing: "0.5px",
+              mb: 0.5,
+            }}
+          >
+            {categorie}
+          </Typography>
+        </CardActions>
+      </Card>
+    </Box>
   );
 }
